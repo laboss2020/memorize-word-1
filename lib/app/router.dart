@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/ai_chat/ai_chat_page.dart';
 import '../features/about/about_page.dart';
+import '../features/exam/exam_page.dart';
 import '../features/home/home_page.dart';
 import '../features/library/deck_words_page.dart';
 import '../features/library/learned_words_page.dart';
@@ -15,6 +16,7 @@ import '../features/review/review_list_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/stats/stats_page.dart';
 import '../features/study/study_page.dart';
+import '../features/study/word_learn_page.dart';
 import '../features/word_detail/word_detail_page.dart';
 import 'providers.dart';
 import 'shell/app_shell.dart';
@@ -100,6 +102,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/study',
         builder: (context, state) => const StudyPage(),
+      ),
+      GoRoute(
+        // 考试页：单词选择题考试（待复习一览点词进入）。
+        path: '/exam',
+        builder: (context, state) => const ExamPage(),
+      ),
+      GoRoute(
+        // 单词学习页：已学单词列表点词进入，纯浏览不计分。
+        path: '/learn/:wordId',
+        builder: (context, state) => WordLearnPage(
+          wordId: state.pathParameters['wordId']!,
+        ),
       ),
       GoRoute(
         path: '/review',

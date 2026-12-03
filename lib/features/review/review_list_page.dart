@@ -10,7 +10,7 @@ import '../../core/db/app_database.dart';
 import '../../core/utils/word_content.dart';
 import '../study/session_controller.dart';
 
-/// 待复习一览：列出到期单词（due 升序），点击单词直接进入该词的复习。
+/// 待复习一览：列出到期单词（due 升序），点击单词进入该词的选择题考试。
 class ReviewListPage extends ConsumerWidget {
   const ReviewListPage({super.key});
 
@@ -53,11 +53,12 @@ class ReviewListPage extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     onTap: () async {
+                      // 单词定向复习走考试页（选择题专门考试）。
                       await ref
                           .read(sessionControllerProvider.notifier)
                           .startSingleReview(
                               wordId: word.id, language: language);
-                      if (context.mounted) context.push('/study');
+                      if (context.mounted) context.push('/exam');
                     },
                   );
                 },

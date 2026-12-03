@@ -271,6 +271,24 @@ class AppStrings {
         _ => '学习',
       };
 
+  String get learnTitle => switch (localeName) {
+        'en' => 'Word Study',
+        'ja' => '単語学習',
+        _ => '单词学习',
+      };
+
+  String get examTitle => switch (localeName) {
+        'en' => 'Test',
+        'ja' => 'テスト',
+        _ => '考试',
+      };
+
+  String get finishBtn => switch (localeName) {
+        'en' => 'Done',
+        'ja' => '完了',
+        _ => '完成',
+      };
+
   String get newWordLabel => switch (localeName) {
         'en' => 'New Word',
         'ja' => '新規単語',

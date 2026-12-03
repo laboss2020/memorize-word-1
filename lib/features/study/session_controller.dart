@@ -547,7 +547,10 @@ class SessionController extends Notifier<StudySessionState> {
       return;
     }
 
-    await _db.studyDao.endSession(id: s.sessionId!, nowMs: nowMs);
+    // 单词定向复习（无断点会话）队列耗尽：仅结束内存态。
+    if (s.sessionId != null) {
+      await _db.studyDao.endSession(id: s.sessionId!, nowMs: nowMs);
+    }
     await _flushMinutes(s, nowMs);
     state = s.copyWith(
       phase: SessionPhase.finished,
