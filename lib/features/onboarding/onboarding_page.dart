@@ -372,38 +372,40 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       ),
       body: word == null
           ? const Center(child: CircularProgressIndicator())
-          : Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(s.pickMeaningN(_engine.askedCount + 1),
-                      style: Theme.of(context).textTheme.labelMedium),
-                  const SizedBox(height: 16),
-                  Text(word.headword,
-                      style: Theme.of(context).textTheme.headlineMedium),
-                  if (word.language == 'ja' && word.reading != null)
-                    Text(word.reading!,
-                        style: Theme.of(context).textTheme.bodyLarge),
-                  const SizedBox(height: 24),
-                  for (final option in _options) ...[
-                    _PlacementOption(
-                      option: option,
-                      glossMode:
-                          ref.watch(settingsProvider).value?.glossMode ?? 'zh',
-                      picked: _picked,
-                      correctId: word.id,
-                      onTap: () => _pick(option),
-                    ),
-                    const SizedBox(height: 12),
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(s.pickMeaningN(_engine.askedCount + 1),
+                        style: Theme.of(context).textTheme.labelMedium),
+                    const SizedBox(height: 16),
+                    Text(word.headword,
+                        style: Theme.of(context).textTheme.headlineMedium),
+                    if (word.language == 'ja' && word.reading != null)
+                      Text(word.reading!,
+                          style: Theme.of(context).textTheme.bodyLarge),
+                    const SizedBox(height: 24),
+                    for (final option in _options) ...[
+                      _PlacementOption(
+                        option: option,
+                        glossMode:
+                            ref.watch(settingsProvider).value?.glossMode ?? 'zh',
+                        picked: _picked,
+                        correctId: word.id,
+                        onTap: () => _pick(option),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    const Spacer(),
+                    if (_picked != null)
+                      FilledButton(
+                        onPressed: _nextAfterAnswer,
+                        child: Text(s.nextQuestion),
+                      ),
                   ],
-                  const Spacer(),
-                  if (_picked != null)
-                    FilledButton(
-                      onPressed: _nextAfterAnswer,
-                      child: Text(s.nextQuestion),
-                    ),
-                ],
+                ),
               ),
             ),
     );
