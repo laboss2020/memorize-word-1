@@ -31,12 +31,10 @@ class TtsService {
         await _engine.setLanguage(code);
         _lastLang = code;
       }
-      // WSA 等引擎每次播报都新建音频轨道，轨道冷启动头部有“啪”爆音。
-      // 先垫一条空白 utterance 唤醒轨道/声卡（随即被正文打断），
-      // 正文复用已热的音频通路即可消除爆音。
-      // 不用 setSilence/playSilentUtterance：WSA 等简化引擎不回调
-      // 静音段完成事件，会把排在后面的正文 utterance 卡成无声。
-      await _engine.speak(' ');
+      // 注：WSA 的 TTS 引擎每次 utterance 都新建 AudioTrack，冷启动
+      // 头部有“啪”爆音。已验证垫空白 utterance / setSilence 均无效
+      // （引擎为每条 utterance 单开轨道），爆音属引擎/系统层行为，
+      // 应用层无法消除；真机（Google TTS）无此问题。
       await _engine.speak(text);
       return true;
     } catch (_) {
