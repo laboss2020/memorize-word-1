@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../app/strings.dart';
+import '../../app/widgets/tts_speak.dart';
 import '../../core/fsrs/rating_mapper.dart' show StudyMode;
 import '../../core/tts/tts_service.dart';
 import '../../core/utils/pos_labels.dart';
@@ -46,7 +47,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
 
   /// 手动点击发音：不做去重，每次点击都播报。
   Future<void> _speakNow(String text, String language) =>
-      _tts.speak(text, language: language);
+      speakTts(context, _tts, text, language: language);
 
   @override
   void dispose() {
@@ -75,7 +76,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
           '${cur.word.id}#${next.completedCount}${next.replaying ? '#replay' : ''}';
       if (key == _spokenWordId) return;
       _spokenWordId = key;
-      _tts.speak(cur.word.headword, language: next.language);
+      speakTts(context, _tts, cur.word.headword, language: next.language);
     });
 
     return PopScope(

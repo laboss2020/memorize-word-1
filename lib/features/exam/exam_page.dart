@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../app/strings.dart';
+import '../../app/widgets/tts_speak.dart';
 import '../../core/fsrs/rating_mapper.dart' show StudyMode;
 import '../../core/tts/tts_service.dart';
 import '../study/choice_view.dart';
@@ -70,7 +71,7 @@ class _ExamPageState extends ConsumerState<ExamPage> {
                   learningLang: state.language,
                   onPick: notifier.answerChoicePick,
                   onNext: notifier.next,
-                  onSpeak: () => _tts.speak(
+                  onSpeak: () => speakTts(context, _tts,
                       state.current!.word.headword,
                       language: state.language),
                 ),

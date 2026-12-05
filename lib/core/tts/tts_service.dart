@@ -32,7 +32,13 @@ class TtsService {
     final code = ttsLanguageCodes[language] ?? language;
     try {
       if (code != _lastLang) {
-        await _engine.setLanguage(code);
+        // setLanguage 返回 0 = 引擎不支持该语言（如小爱引擎仅带中文语音）。
+        // 此时必须中止：继续 speak 会被引擎用默认中文音读出来。
+        final set = await _engine.setLanguage(code);
+        if (set is num && set == 0) {
+          _lastLang = null;
+          return false;
+        }
         _lastLang = code;
       }
       // 注：WSA 的 TTS 引擎每次 utterance 都新建 AudioTrack，冷启动

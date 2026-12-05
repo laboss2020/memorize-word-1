@@ -956,6 +956,15 @@ class AppStrings {
         _ => '例句',
       };
 
+  /// 系统语音引擎不支持当前学习语言（无法发音）。
+  String get ttsNoVoice => switch (localeName) {
+        'en' =>
+          'No voice for this language. Install a voice pack in system TTS settings.',
+        'ja' =>
+          'この言語の音声がありません。システムの音声設定で音声データをインストールしてください。',
+        _ => '系统缺少该语言语音包，请在系统设置的“文字转语音”中安装。',
+      };
+
   String get studyRecords => switch (localeName) {
         'en' => 'Study History',
         'ja' => '学習履歴',

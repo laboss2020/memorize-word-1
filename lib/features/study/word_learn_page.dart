@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/strings.dart';
+import '../../app/widgets/tts_speak.dart';
 import '../../core/tts/tts_service.dart';
 import '../../core/utils/pos_labels.dart';
 import '../../core/utils/word_content.dart';
@@ -54,7 +55,7 @@ class _WordLearnPageState extends ConsumerState<WordLearnPage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.volume_up),
-            onPressed: () => _tts.speak(word.headword, language: word.language),
+            onPressed: () => speakTts(context, _tts, word.headword, language: word.language),
           ),
         ],
       ),
@@ -114,7 +115,7 @@ class _WordLearnPageState extends ConsumerState<WordLearnPage> {
                           visualDensity: VisualDensity.compact,
                           icon: const Icon(Icons.volume_up_outlined, size: 20),
                           onPressed: () =>
-                              _tts.speak(e.text, language: word.language),
+                              speakTts(context, _tts, e.text, language: word.language),
                         ),
                       ],
                     ),
