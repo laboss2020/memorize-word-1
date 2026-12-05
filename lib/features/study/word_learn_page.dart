@@ -85,8 +85,21 @@ class _WordLearnPageState extends ConsumerState<WordLearnPage> {
           for (final m in meanings)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Text('• ${m.def}',
-                  style: Theme.of(context).textTheme.titleMedium),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text('• ${m.def}',
+                        style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.volume_up_outlined, size: 20),
+                    onPressed: () =>
+                        speakTts(context, _tts, m.def, language: m.lang),
+                  ),
+                ],
+              ),
             ),
           if (examples.isNotEmpty) ...[
             const SizedBox(height: 20),

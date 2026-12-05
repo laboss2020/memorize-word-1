@@ -4,8 +4,8 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
-/// 学习语言 → TTS 语言代码。
-const ttsLanguageCodes = {'en': 'en-US', 'ja': 'ja-JP'};
+/// 学习语言/释义语言 → TTS 语言代码。
+const ttsLanguageCodes = {'en': 'en-US', 'ja': 'ja-JP', 'zh': 'zh-CN'};
 
 class TtsService {
   TtsService({FlutterTts? engine}) : _engine = engine ?? FlutterTts();
