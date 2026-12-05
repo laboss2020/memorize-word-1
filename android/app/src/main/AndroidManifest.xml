@@ -51,5 +51,11 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- TTS 发音必需：Android 11+ 包可见性过滤下，不声明则无法解析/绑定
+             系统 TTS 引擎（如小米 mibrain），speak 静默失败且无任何日志。
+             flutter_tts 自身 manifest 未声明，须由应用声明。 -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
     </queries>
 </manifest>
