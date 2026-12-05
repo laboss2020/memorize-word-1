@@ -17,6 +17,13 @@ class TtsService {
     if (_initialized) return;
     await _engine.setSharedInstance(true);
     await _engine.setSpeechRate(0.45); // 稍慢，便于跟读（只需设置一次）
+    // Android：每条播报前先垫一段静音（playSilentUtterance），
+    // 让引擎音频轨道先完成冷启动，消除正文开头的“啪”声爆音。
+    try {
+      await _engine.setSilence(50);
+    } catch (_) {
+      // iOS 等平台无此 API：忽略。
+    }
     _initialized = true;
   }
 
