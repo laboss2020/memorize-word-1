@@ -118,7 +118,7 @@ class _WordDetailPageState extends ConsumerState<WordDetailPage> {
                     ),
                     subtitle: trs.isEmpty
                         ? null
-                        : Text(trs.join('\n')),
+                        : Text(trs.map((t) => t.$2).join('\n')),
                     trailing: IconButton(
                       icon: const Icon(Icons.volume_up_outlined),
                       onPressed: () =>

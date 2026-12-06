@@ -129,13 +129,29 @@ class _WordLearnPageState extends ConsumerState<WordLearnPage> {
                             glossMode: glossMode,
                             knownHeads: heads,
                           ),
-                          for (final tr in translationsForAll(e,
+                          for (final (lang, tr) in translationsForAll(e,
                               glossMode: glossMode,
                               learningLang: word.language)) ...[
                             const SizedBox(height: 4),
-                            Text(tr,
-                                style:
-                                    Theme.of(context).textTheme.bodySmall),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Text(tr,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall),
+                                ),
+                                IconButton(
+                                  visualDensity: VisualDensity.compact,
+                                  icon: const Icon(Icons.volume_up_outlined,
+                                      size: 20),
+                                  onPressed: () => speakTts(
+                                      context, _tts, tr,
+                                      language: lang),
+                                ),
+                              ],
+                            ),
                           ],
                         ],
                       ),

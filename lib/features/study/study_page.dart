@@ -155,6 +155,7 @@ class _StudyPageState extends ConsumerState<StudyPage> {
                             state.current!.word.headword, state.language),
                         onSpeakExample: (text) =>
                             _speakNow(text, state.language),
+                        onSpeakText: _speakNow,
                         knownHeads: ref
                             .watch(knownHeadProvider(state.language))
                             .value),
@@ -210,6 +211,7 @@ class _NewCardView extends StatelessWidget {
     required this.onPrevious,
     required this.onSpeak,
     required this.onSpeakExample,
+    required this.onSpeakText,
     required this.glossMode,
     required this.learningLang,
     required this.replaying,
@@ -222,6 +224,9 @@ class _NewCardView extends StatelessWidget {
   final VoidCallback onPrevious;
   final VoidCallback onSpeak;
   final void Function(String text) onSpeakExample;
+
+  /// 按指定语言播报任意文本（释义/翻译发音按钮用）。
+  final void Function(String text, String language) onSpeakText;
   final String glossMode;
   final String learningLang;
 
@@ -279,8 +284,20 @@ class _NewCardView extends StatelessWidget {
           for (final m in meanings)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 2),
-              child: Text('• ${m.def}',
-                  style: Theme.of(context).textTheme.titleMedium),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text('• ${m.def}',
+                        style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.volume_up_outlined, size: 20),
+                    onPressed: () => onSpeakText(m.def, m.lang),
+                  ),
+                ],
+              ),
             ),
           const SizedBox(height: 24),
           for (final e in examples) ...[
@@ -308,11 +325,26 @@ class _NewCardView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    for (final tr in translationsForAll(e,
+                    for (final (lang, tr) in translationsForAll(e,
                         glossMode: glossMode,
                         learningLang: learningLang)) ...[
                       const SizedBox(height: 4),
-                      Text(tr, style: Theme.of(context).textTheme.bodySmall),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(tr,
+                                style:
+                                    Theme.of(context).textTheme.bodySmall),
+                          ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            icon: const Icon(Icons.volume_up_outlined,
+                                size: 20),
+                            onPressed: () => onSpeakText(tr, lang),
+                          ),
+                        ],
+                      ),
                     ],
                   ],
                 ),

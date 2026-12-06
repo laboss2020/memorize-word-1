@@ -135,8 +135,8 @@ String? translationFor(
 }
 
 /// 按释义语言模式取例句翻译列表（'both' 时中文在前+辅助语言，去重）。
-/// 所选语言无数据时回退全部，空翻译返回空列表。
-List<String> translationsForAll(
+/// 返回 (语言, 文本) 对；所选语言无数据时回退全部，空翻译返回空列表。
+List<(String, String)> translationsForAll(
   WordExample example, {
   required String glossMode,
   required String learningLang,
@@ -149,11 +149,15 @@ List<String> translationsForAll(
     'both' => ['zh', alt],
     _ => ['zh'],
   };
-  final picked = <String>[];
+  final picked = <(String, String)>[];
+  final seen = <String>{};
   for (final lang in wanted) {
     final text = tr[lang];
-    if (text != null && !picked.contains(text)) picked.add(text);
+    if (text != null && !seen.contains(text)) {
+      seen.add(text);
+      picked.add((lang, text));
+    }
   }
   if (picked.isNotEmpty) return picked;
-  return tr.values.toList();
+  return [for (final e in tr.entries) (e.key, e.value)];
 }
