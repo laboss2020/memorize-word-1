@@ -79,6 +79,9 @@ void main() {
     final container = await pump(tester);
     expect((await settings()).reminderEnabled, isTrue);
 
+    // 释义语言改为复选列表后页面变长，提醒开关可能滚出默认视口。
+    await tester.ensureVisible(find.byType(SwitchListTile));
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byType(SwitchListTile));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));
