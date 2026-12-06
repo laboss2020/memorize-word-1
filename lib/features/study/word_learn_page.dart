@@ -50,19 +50,25 @@ class _WordLearnPageState extends ConsumerState<WordLearnPage> {
     final examples = parseExamples(word.examples);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(s.learnTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.volume_up),
-            onPressed: () => speakTts(context, _tts, word.headword, language: word.language),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(s.learnTitle)),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          Text(word.headword, style: Theme.of(context).textTheme.headlineMedium),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(word.headword,
+                    style: Theme.of(context).textTheme.headlineMedium),
+              ),
+              IconButton(
+                icon: const Icon(Icons.volume_up_outlined),
+                onPressed: () => speakTts(
+                    context, _tts, word.headword,
+                    language: word.language),
+              ),
+            ],
+          ),
           if (word.reading != null || word.phonetic != null) ...[
             const SizedBox(height: 4),
             Text(
@@ -110,34 +116,37 @@ class _WordLearnPageState extends ConsumerState<WordLearnPage> {
             Card(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 4, 4, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: TappableExampleText(
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          TappableExampleText(
                             text: e.text,
                             language: word.language,
                             glossMode: glossMode,
                             knownHeads: heads,
                           ),
-                        ),
-                        IconButton(
-                          visualDensity: VisualDensity.compact,
-                          icon: const Icon(Icons.volume_up_outlined, size: 20),
-                          onPressed: () =>
-                              speakTts(context, _tts, e.text, language: word.language),
-                        ),
-                      ],
+                          for (final tr in translationsForAll(e,
+                              glossMode: glossMode,
+                              learningLang: word.language)) ...[
+                            const SizedBox(height: 4),
+                            Text(tr,
+                                style:
+                                    Theme.of(context).textTheme.bodySmall),
+                          ],
+                        ],
+                      ),
                     ),
-                    for (final tr in translationsForAll(e,
-                        glossMode: glossMode,
-                        learningLang: word.language)) ...[
-                      const SizedBox(height: 4),
-                      Text(tr, style: Theme.of(context).textTheme.bodySmall),
-                    ],
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.volume_up_outlined, size: 20),
+                      onPressed: () => speakTts(
+                          context, _tts, e.text,
+                          language: word.language),
+                    ),
                   ],
                 ),
               ),
