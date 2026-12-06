@@ -69,14 +69,33 @@ class SettingsPage extends ConsumerWidget {
                       Text(s.glossSubtitle(settings.learningLang),
                           style: Theme.of(context).textTheme.bodySmall),
                       const SizedBox(height: 8),
-                      SegmentedButton<String>(
-                        segments: _glossSegments(settings.learningLang, s),
-                        selected: {settings.glossMode},
-                        onSelectionChanged: (selection) {
+                      // 复选列表：中文 / 辅助语言，两个都勾 = 双语。
+                      // 存储仍是单值模式（zh/alt/both）；至少保留一项。
+                      CheckboxListTile(
+                        title: Text(s.chineseName),
+                        value: settings.glossMode != 'alt',
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        onChanged: (v) {
+                          if (!v! && settings.glossMode == 'both') return; // 不能全空
                           _update(
                               ref,
                               SettingsCompanion(
-                                  glossMode: Value(selection.first)));
+                                  glossMode: Value(v ? 'both' : 'zh')));
+                        },
+                      ),
+                      CheckboxListTile(
+                        title:
+                            Text(s.altGlossName(settings.learningLang)),
+                        value: settings.glossMode != 'zh',
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        onChanged: (v) {
+                          if (!v! && settings.glossMode == 'both') return; // 不能全空
+                          _update(
+                              ref,
+                              SettingsCompanion(
+                                  glossMode: Value(v ? 'both' : 'alt')));
                         },
                       ),
                     ],
@@ -223,19 +242,6 @@ class SettingsPage extends ConsumerWidget {
       },
     );
   }
-
-  /// 释义语言选项随学习语言变化：学日语→中文/英文/双语；学英语→中文/日文/双语。
-  List<ButtonSegment<String>> _glossSegments(
-      String learningLang, AppStrings s) {
-    return [
-      ButtonSegment(value: 'zh', label: Text(s.chineseName)),
-      ButtonSegment(
-          value: 'alt', label: Text(s.altGlossName(learningLang))),
-      ButtonSegment(
-          value: 'both', label: Text(s.glossBothLabel(learningLang))),
-    ];
-  }
-
   /// 导出：生成备份 → 移动端系统分享 / 桌面端另存为。
   Future<void> _exportData(BuildContext context, WidgetRef ref) async {
     // 跨 await 使用 messenger，避免 context 过 async gap。

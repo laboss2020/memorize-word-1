@@ -451,12 +451,6 @@ class AppStrings {
   }
 
   /// 双语选项标签（前缀为界面语言下的「中文」）。
-  String glossBothLabel(String learningLang) => switch (localeName) {
-        'en' => 'Chinese + ${altGlossName(learningLang)}',
-        'ja' => '中国語＋${altGlossName(learningLang)}',
-        _ => '中${altGlossName(learningLang)}双语',
-      };
-
   String get dailyNewLimit => switch (localeName) {
         'en' => 'Daily New Words',
         'ja' => '1日の新規単語',
