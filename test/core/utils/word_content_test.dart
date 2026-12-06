@@ -105,7 +105,7 @@ void main() {
       final e = parseExamples(json).single;
       expect(
         translationsForAll(e, glossMode: 'both', learningLang: 'ja'),
-        ['跑', 'to run'],
+        [('zh', '跑'), ('en', 'to run')],
       );
     });
 
@@ -114,7 +114,7 @@ void main() {
       final e = parseExamples(json).single;
       expect(
         translationsForAll(e, glossMode: 'both', learningLang: 'ja'),
-        ['to run'],
+        [('en', 'to run')],
       );
     });
 
@@ -123,13 +123,14 @@ void main() {
           '[{"text":"走る","translations":{"en":"to run","zh":"跑"}}]';
       final e = parseExamples(json).single;
       expect(
-          translationsForAll(e, glossMode: 'zh', learningLang: 'ja'), ['跑']);
+          translationsForAll(e, glossMode: 'zh', learningLang: 'ja'),
+          [('zh', '跑')]);
 
       const noZh = '[{"text":"走る","translations":{"en":"to run"}}]';
       expect(
         translationsForAll(
             parseExamples(noZh).single, glossMode: 'zh', learningLang: 'ja'),
-        ['to run'],
+        [('en', 'to run')],
       );
     });
 
@@ -139,7 +140,7 @@ void main() {
       final e = parseExamples(json).single;
       expect(
         translationsForAll(e, glossMode: 'both', learningLang: 'ja'),
-        ['我跑'],
+        [('zh', '我跑')],
       );
     });
 
